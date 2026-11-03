@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Palette — Color Hunt #F1EFEC · #D4C9BE · #123458 · #030303, plus a retro oxblood accent */
+@theme {
+  --color-paper: #f1efec;
+  --color-bone: #d4c9be;
+  --color-navy: #123458;
+  --color-ink: #030303;
+  --color-oxblood: #7a1f1f;
+  --color-muted: #57534d;
+
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale — every size on the site comes from here.
+     Sans:    label (min 14px) · body · lead
+     Display: d-sm · d-md · d-lg · d-xl   (hero name + "Let's talk" are the only bespoke sizes) */
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.45;
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-d-sm: clamp(1.5rem, 1.25rem + 0.9vw, 2.25rem);
+  --text-d-sm--line-height: 1.15;
+  --text-d-md: clamp(2rem, 1.4rem + 2.6vw, 4.25rem);
+  --text-d-md--line-height: 1;
+  --text-d-lg: clamp(2.75rem, 1.8rem + 4.5vw, 6.5rem);
+  --text-d-lg--line-height: 0.95;
+  --text-d-xl: clamp(4rem, 2rem + 5vw, 8rem);
+  --text-d-xl--line-height: 0.85;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-oxblood);
+  color: var(--color-paper);
+}
+
+.font-display {
+  font-optical-sizing: auto;
+  font-feature-settings: "liga", "dlig";
+}
+
+@layer components {
+/* Small-caps labels: one size, one weight, everywhere. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Link with an underline that draws in from the left. */
+.uline {
+  position: relative;
+}
+.uline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--ease-expo);
+}
+.uline:hover::after,
+.uline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Duotone photography: greyscale image multiplied by a flat palette colour. */
+.duotone {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.duotone img {
+  filter: grayscale(1) contrast(1.08) brightness(1.06);
+}
+.duotone-invert img {
+  filter: grayscale(1) invert(1) contrast(1.15) brightness(1.02);
+}
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tone, var(--color-navy));
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow {
+    animation: none;
+  }
+}
+
+/* Tactile press feedback for touch and click */
+.press {
+  transition: transform 0.6s var(--ease-expo);
+}
+.press:active {
+  transform: scale(0.94);
+  transition-duration: 0.12s;
+}
+
+/* Masked line used by split reveals */
+.mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+  vertical-align: top;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/* Roll-over link: two stacked copies */
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.roll > span {
+  display: block;
+  transition: transform 0.6s var(--ease-expo);
+}
+.roll > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+}
+.roll:hover > span:first-child,
+.roll
+}
+
+/* Large display sizes: cap optical size so Bodoni hairlines survive rasterisation */
+.opsz-lg {
+  font-variation-settings: "opsz" 28;
+}
+
+:focus-visible > span:first-child {
+  transform: translateY(-100%);
+}
+.roll:hover > span + span,
+.roll:focus-visible > span + span {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+}
+
+/* Footer: revealed from beneath the page on tall screens, plain flow on short ones
+   (landscape phones, small laptop windows) so nothing gets cut off. */
+.footer-reveal {
+  position: relative;
+}
+.footer-reveal-inner {
+  position: relative;
+  min-height: 100svh;
+}
+@media (min-height: 700px) {
+  .footer-reveal {
+    height: 100svh;
+    clip-path: polygon(0% 0, 100% 0%, 100% 100%, 0 100%);
+  }
+  .footer-reveal-inner {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    height: 100svh;
+  }
+}
