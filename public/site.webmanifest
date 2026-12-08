@@ -1,6 +1,7 @@
 {
   "name": "Murli Prajapati — Developer & Designer",
   "short_name": "Murli",
+  "id": "/",
   "start_url": "/",
   "display": "browser",
   "background_color": "#F1EFEC",

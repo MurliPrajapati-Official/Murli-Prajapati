@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://murliprajapati.pages.dev/sitemap.xml
+Sitemap: https://murliprajapati.bielco.in/sitemap.xml

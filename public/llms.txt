@@ -1,0 +1,33 @@
+# Murli Prajapati
+
+> Web developer, UI/UX designer and co-founder of Bielco, a web studio in Rohini, Delhi, India. Designs and builds fast websites, online stores, SaaS dashboards and Telegram, WhatsApp and Discord bots that automate business operations.
+
+- Site: https://murliprajapati.bielco.in/
+- Studio: Bielco — https://www.bielco.in
+- Location: Delhi, India; works remotely with clients anywhere
+- Contact: murliprajpatiofficial@zohomail.in
+
+## Services
+
+- Custom websites and landing pages
+- Online stores (e-commerce)
+- SaaS dashboards and web applications
+- Business bots: daily reports, employee attendance, inventory updates, system health checks
+- UI/UX design in Figma, with motion planned upfront
+- Technical SEO, structured data and Core Web Vitals
+
+## Selected work
+
+- [Bielco](https://www.bielco.in): studio website
+- [Divine Herbalife](https://divineherbalife.in/): business website
+- [NutriScan](https://nutri-scan-9ur.pages.dev/): health web app
+- [Portaleap](https://portaleap.pages.dev/): business web app
+- [CleanOS](https://clean-os.pages.dev/): business web app
+- [Rashtraneeti](https://rashtraneeti.pages.dev/): education web app
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/murli-prajapatiofficial/)
+- [GitHub](https://github.com/MurliPrajapati-Official)
+- [Instagram](https://www.instagram.com/murliprajapati.in/)
+- [X](https://x.com/Murli_Explorer)

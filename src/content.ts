@@ -18,7 +18,7 @@ import {
   siWhatsapp,
 } from 'simple-icons'
 
-export const SITE_URL = 'https://murliprajapati.pages.dev/'
+export const SITE_URL = 'https://murliprajapati.bielco.in/'
 
 const unsplash = (id: string, w: number) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`
